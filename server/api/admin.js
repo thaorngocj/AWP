@@ -5,6 +5,8 @@ const JwtUtil = require('../utils/JwtUtil');
 const AdminDAO = require('../models/AdminDAO');
 const CategoryDAO = require('../models/CategoryDAO');
 const ProductDAO = require('../models/ProductDAO');
+const OrderDAO = require('../models/OrderDAO'); 
+
 
 // ===================== LOGIN =====================
 router.post('/login', async (req, res) => {
@@ -18,6 +20,7 @@ router.post('/login', async (req, res) => {
 
     if (admin) {
       const token = JwtUtil.genToken(username, password);
+
       res.json({
         success: true,
         message: 'Authentication successful',
@@ -37,6 +40,7 @@ router.post('/login', async (req, res) => {
   }
 });
 
+
 // ===================== TOKEN =====================
 router.get('/token', JwtUtil.checkToken, (req, res) => {
   const token =
@@ -48,6 +52,7 @@ router.get('/token', JwtUtil.checkToken, (req, res) => {
     token: token
   });
 });
+
 
 // ===================== CATEGORY =====================
 router.get('/categories', JwtUtil.checkToken, async (req, res) => {
@@ -74,6 +79,7 @@ router.delete('/categories/:id', JwtUtil.checkToken, async (req, res) => {
   const result = await CategoryDAO.delete(req.params.id);
   res.json(result);
 });
+
 
 // ===================== PRODUCT =====================
 router.get('/products', JwtUtil.checkToken, async (req, res) => {
@@ -134,5 +140,24 @@ router.delete('/products/:id', JwtUtil.checkToken, async (req, res) => {
   const result = await ProductDAO.delete(req.params.id);
   res.json(result);
 });
+
+
+// ===================== ORDER =====================
+
+// lấy tất cả đơn hàng
+router.get('/orders', JwtUtil.checkToken, async (req, res) => {
+  const orders = await OrderDAO.selectAll();
+  res.json(orders);
+});
+
+// cập nhật trạng thái đơn hàng
+router.put('/orders/status/:id', JwtUtil.checkToken, async (req, res) => {
+  const _id = req.params.id;
+  const newStatus = req.body.status;
+
+  const result = await OrderDAO.update(_id, newStatus);
+  res.json(result);
+});
+
 
 module.exports = router;

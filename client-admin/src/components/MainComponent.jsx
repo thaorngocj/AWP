@@ -5,6 +5,7 @@ import Menu from './MenuComponent';
 import Home from './HomeComponent';
 import Category from './CategoryComponent';
 import Product from './ProductComponent';
+import Order from './OrderComponent';
 
 class Main extends Component {
   static contextType = MyContext;
@@ -23,6 +24,7 @@ class Main extends Component {
           <Route path="home" element={<Home />} />
           <Route path="category" element={<Category />} />
           <Route path="product" element={<Product />} />
+          <Route path="order" element={<Order />} />
         </Routes>      
       </div>
     );
