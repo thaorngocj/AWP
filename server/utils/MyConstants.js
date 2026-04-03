@@ -3,8 +3,8 @@ const MyConstants = {
     DB_PASS: 'Qndka9mhoOJI0yHn',
     DB_SERVER: 'banhang.ibjgoyr.mongodb.net',
     DB_DATABASE: 'shoppingonline',
-    EMAIL_USER: 'email@gmail.com', 
-    EMAIL_PASS: '<email_pass>',
+    EMAIL_USER: 'ngocjthaor1911@gmail.com', 
+    EMAIL_PASS: 'bhtc ptem wjmt zdhg',
     JWT_SECRET: 'abc123!@#',
     JWT_EXPRES: '24h',
 };
